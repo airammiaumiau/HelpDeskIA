@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Mi perfil";
+    bool esAdministrador = User.IsInRole("Administrador");
+    string modo = esAdministrador ? "Modo administrador" : "Modo usuario";
+}
+
+<section class="py-5" aria-labelledby="profile-title">
+    <div class="card mx-auto shadow-sm" style="max-width: 640px;">
+        <div class="card-body p-4 p-md-5">
+            <p class="text-uppercase text-muted small mb-2">HelpDeskIA</p>
+            <h1 id="profile-title" class="h2 mb-4">Mi perfil</h1>
+
+            <div class="mb-4">
+                <div class="text-muted small">Cuenta</div>
+                <div class="fs-5">@User.Identity?.Name</div>
+            </div>
+            <div class="mb-4">
+                <a asp-controller="Perfil" asp-action="Index" class="btn btn-outline-primary">Personalizar perfil</a>
+            </div>
+
+            <div class="mb-4">
+                <div class="text-muted small">Modo de acceso</div>
+                <span class="badge @(esAdministrador ? "text-bg-primary" : "text-bg-secondary") fs-6 mt-1">@modo</span>
+            </div>
+
+            <p class="mb-0">@if (esAdministrador)
+            {
+                <span>Tienes acceso como administrador.</span>
+            }
+            else
+            {
+                <span>Estás usando tu cuenta de usuario.</span>
+            }</p>
+        </div>
+    </div>
+</section>

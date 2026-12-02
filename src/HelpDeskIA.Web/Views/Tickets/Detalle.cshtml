@@ -1,0 +1,17 @@
+@model HelpDeskIA.ViewModels.Tickets.TicketItemViewModel
+@{
+    ViewData["Title"] = "Detalle del ticket";
+}
+
+<div class="mb-4">
+    <a asp-action="Index">&larr; Volver a mis tickets</a>
+</div>
+<article class="card shadow-sm">
+    <div class="card-body p-4">
+        <h1 class="h2">@Model.Titulo</h1>
+        <p class="text-muted">Creado @Model.FechaCreacion.ToLocalTime().ToString("f")</p>
+        <hr />
+        <h2 class="h5">Descripción</h2>
+        <p class="text-break" style="white-space: pre-wrap;">@Model.Descripcion</p>
+    </div>
+</article>

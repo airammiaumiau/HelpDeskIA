@@ -1,0 +1,79 @@
+@model HelpDeskIA.Models.LoginViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Iniciar sesión";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HelpDeskIA</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="login-page">
+    <main class="login-shell">
+        <section class="login-panel" aria-label="Inicio de sesión">
+            <div class="login-brand">
+                <span class="login-brand-icon" aria-hidden="true">Bienvenidos</span>
+                <span>HelpDeskIA</span>
+            </div>
+
+            <div class="login-heading">
+                <p class="login-eyebrow">Mesa de ayuda</p>
+                <h1>Iniciar sesión</h1>
+                <p>Ingresa tus datos para acceder a tu espacio de soporte.</p>
+            </div>
+
+            <form asp-action="Login" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="CorreoElectronico" class="form-label"></label>
+                    <input asp-for="CorreoElectronico"
+                           class="form-control form-control-lg"
+                           autocomplete="username"
+                           placeholder="nombre@empresa.com" />
+                    <span asp-validation-for="CorreoElectronico" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label asp-for="Contrasena" class="form-label"></label>
+                        <a class="login-link small" href="#" tabindex="-1">¿Olvidaste tu contraseña?</a>
+                    </div>
+                    <input asp-for="Contrasena"
+                           class="form-control form-control-lg"
+                           autocomplete="current-password"
+                           placeholder="Ingresa tu contraseña" />
+                    <span asp-validation-for="Contrasena" class="text-danger small"></span>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="MantenerSesionIniciada" class="form-check-input" />
+                    <label asp-for="MantenerSesionIniciada" class="form-check-label"></label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100 login-submit">
+                    Iniciar sesión
+                </button>
+                <a asp-action="Registro" class="btn btn-link w-100 mt-2 login-link">Crear una cuenta</a>
+            </form>
+        </section>
+
+        <aside class="login-art" aria-hidden="true">
+            <img src="~/images/car-drift.gif" asp-append-version="true" class="login-art-image" alt="" />
+            <div class="login-art-content">
+                <div class="login-art-mark">Bienvenidos</div>
+                <p>Soporte de Tickets.<br />Atención más eficiente.</p>
+            </div>
+        </aside>
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

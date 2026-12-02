@@ -1,0 +1,51 @@
+@model HelpDeskIA.ViewModels.Tickets.ListaTicketsViewModel
+@{
+    ViewData["Title"] = "Mis tickets";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 mb-1">Mis tickets</h1>
+        <p class="text-muted mb-0">Solo tú puedes consultar tus solicitudes.</p>
+    </div>
+    <a asp-controller="Tickets" asp-action="Crear" class="btn btn-primary">Crear ticket</a>
+</div>
+
+@if (Model.Tickets.Count == 0)
+{
+    <div class="alert alert-info">Todavía no has creado tickets.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr><th>Título</th><th>Creado</th><th>Descripción</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var ticket in Model.Tickets)
+                {
+                    <tr>
+                        <td>@ticket.Titulo</td>
+                        <td>@ticket.FechaCreacion.ToLocalTime().ToString("g")</td>
+                        <td>@(ticket.Descripcion.Length > 120 ? $"{ticket.Descripcion[..120]}…" : ticket.Descripcion)</td>
+                        <td><a asp-controller="Tickets" asp-action="Detalle" asp-route-urlId="@ticket.UrlId">Ver</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <nav aria-label="Paginación de tickets">
+        <ul class="pagination">
+            @if (Model.NumeroPagina > 1)
+            {
+                <li class="page-item"><a class="page-link" asp-route-pagina="@(Model.NumeroPagina - 1)">Anterior</a></li>
+            }
+            <li class="page-item disabled"><span class="page-link">Página @Model.NumeroPagina de @Model.TotalPaginas</span></li>
+            @if (Model.NumeroPagina < Model.TotalPaginas)
+            {
+                <li class="page-item"><a class="page-link" asp-route-pagina="@(Model.NumeroPagina + 1)">Siguiente</a></li>
+            }
+        </ul>
+    </nav>
+}

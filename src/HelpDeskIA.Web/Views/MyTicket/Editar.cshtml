@@ -1,0 +1,52 @@
+@model HelpDeskIA.ViewModels.Tickets.EditarTicketViewModel
+@using HelpDeskIA.Entidades.Enums
+@{
+    ViewData["Title"] = "Editar ticket";
+}
+
+<h1 class="h2 mb-4">Editar ticket</h1>
+<form asp-action="Editar" asp-route-urlId="@Model.UrlId" method="post" class="card card-body shadow-sm" style="max-width: 760px;">
+    <input asp-for="UrlId" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+    <div class="mb-3">
+        <label asp-for="Titulo" class="form-label"></label>
+        <input asp-for="Titulo" class="form-control" readonly />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Descripcion" class="form-label"></label>
+        <textarea asp-for="Descripcion" class="form-control" rows="4" readonly></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="FechaCreacion" class="form-label"></label>
+        <input asp-for="FechaCreacion" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+        <span asp-validation-for="FechaCreacion" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Prioridad" class="form-label"></label>
+        <select asp-for="Prioridad" asp-items="Html.GetEnumSelectList<PrioridadTicket>()" class="form-select"></select>
+        <span asp-validation-for="Prioridad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="FechaLimite" class="form-label"></label>
+        <input asp-for="FechaLimite" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+        <span asp-validation-for="FechaLimite" class="text-danger"></span>
+    </div>
+    <div class="mb-4">
+        <label asp-for="AdministradorAsignadoUrlId" class="form-label"></label>
+        <select asp-for="AdministradorAsignadoUrlId" class="form-select">
+            <option value="">Sin asignar</option>
+            @foreach (var administrador in Model.Administradores)
+            {
+                <option value="@administrador.UrlId">@administrador.CorreoElectronico</option>
+            }
+        </select>
+        <span asp-validation-for="AdministradorAsignadoUrlId" class="text-danger"></span>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

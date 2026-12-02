@@ -1,0 +1,58 @@
+@model HelpDeskIA.ViewModels.Tickets.MyTicketViewModel
+@{
+    ViewData["Title"] = "My Ticket";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 mb-1">My Ticket</h1>
+        <p class="text-muted mb-0">Administración de todos los tickets.</p>
+    </div>
+    <a asp-controller="Tickets" asp-action="Crear" class="btn btn-primary">Crear ticket</a>
+</div>
+@if (Model.Tickets.Count == 0)
+{
+    <div class="alert alert-info">No hay tickets registrados.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr><th>Título</th><th>Solicitante</th><th>Creado</th><th>Prioridad</th><th>Fecha límite</th><th>Administrador</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var ticket in Model.Tickets)
+                {
+                    <tr>
+                        <td><strong>@ticket.Titulo</strong><br /><span class="text-muted small">@(ticket.Descripcion.Length > 90 ? $"{ticket.Descripcion[..90]}…" : ticket.Descripcion)</span></td>
+                        <td>@ticket.CorreoSolicitante</td>
+                        <td>@ticket.FechaCreacion.ToLocalTime().ToString("g")</td>
+                        <td>@ticket.Prioridad</td>
+                        <td>@(ticket.FechaLimite?.ToLocalTime().ToString("g") ?? "—")</td>
+                        <td>@(ticket.CorreoAdministradorAsignado ?? "Sin asignar")</td>
+                        <td class="text-nowrap">
+                            <a asp-action="Editar" asp-route-urlId="@ticket.UrlId" class="btn btn-sm btn-outline-primary">Editar</a>
+                            <form asp-action="Eliminar" asp-route-urlId="@ticket.UrlId" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar este ticket?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <nav aria-label="Paginación de tickets">
+        <ul class="pagination">
+            @if (Model.NumeroPagina > 1)
+            {
+                <li class="page-item"><a class="page-link" asp-route-pagina="@(Model.NumeroPagina - 1)">Anterior</a></li>
+            }
+            <li class="page-item disabled"><span class="page-link">Página @Model.NumeroPagina de @Model.TotalPaginas</span></li>
+            @if (Model.NumeroPagina < Model.TotalPaginas)
+            {
+                <li class="page-item"><a class="page-link" asp-route-pagina="@(Model.NumeroPagina + 1)">Siguiente</a></li>
+            }
+        </ul>
+    </nav>
+}

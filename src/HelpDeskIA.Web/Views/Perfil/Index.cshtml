@@ -1,0 +1,53 @@
+@model HelpDeskIA.Models.PerfilViewModel
+@{
+    ViewData["Title"] = "Mi perfil";
+}
+
+<section class="py-4" aria-labelledby="perfil-title">
+    <div class="card mx-auto shadow-sm" style="max-width: 680px;">
+        <div class="card-body p-4 p-md-5">
+            <h1 id="perfil-title" class="h2 mb-4">Mi perfil</h1>
+            @if (TempData["PerfilActualizado"] is string mensaje)
+            {
+                <div class="alert alert-success" role="status">@mensaje</div>
+            }
+
+            <form asp-action="Index" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <div class="text-center mb-4">
+                    @if (!string.IsNullOrWhiteSpace(Model.FotoPerfilUrl))
+                    {
+                        <img src="@Model.FotoPerfilUrl" alt="Foto de perfil" class="rounded-circle border" style="width: 128px; height: 128px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="rounded-circle bg-secondary-subtle border d-inline-flex align-items-center justify-content-center fs-1" style="width: 128px; height: 128px;" aria-label="Sin foto de perfil">@Model.NombreUsuario.FirstOrDefault()</div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NombreUsuario" class="form-label"></label>
+                    <input asp-for="NombreUsuario" class="form-control" maxlength="50" />
+                    <span asp-validation-for="NombreUsuario" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CorreoElectronico" class="form-label"></label>
+                    <input asp-for="CorreoElectronico" class="form-control" readonly />
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Foto" class="form-label"></label>
+                    <input asp-for="Foto" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="form-control" />
+                    <div class="form-text">JPG, PNG o WebP. Tamaño máximo: 2 MB.</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            </form>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
